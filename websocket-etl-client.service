@@ -1,0 +1,24 @@
+[Unit]
+Description=Cliente WebSocket ETL - Ejecuta análisis cuando se detectan cambios de archivos
+After=network.target
+
+[Service]
+Type=simple
+User=fits
+WorkingDirectory=/home/fits/codigo/Desktop/etl_upsert
+Environment="WS_SERVER_URL=ws://10.4.0.2:8765"
+Environment="ETL_ANALYSIS_DIR=/home/fits/codigo/Desktop/etl_analysis"
+Environment="ETL_UPSERT_DIR=/home/fits/codigo/Desktop/etl_upsert"
+Environment="ETL_ANALYSIS_CMD=node excelAutoKNFO.js"
+Environment="ETL_UPSERT_CMD=node excelAutoStorage.js"
+Environment="EXECUTION_MODE=analysis"
+Environment="BATCH_DELAY=5"
+Environment="LOG_LEVEL=INFO"
+ExecStart=/usr/bin/python3 /home/fits/codigo/Desktop/etl_upsert/cliente_websocket_etl.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+[Unit]
+Description=ETL Service para procesamiento automático de archivos Excel desde SFTP
+Documentation=https://github.com/tu-repo/etl-upsert
+After=network.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=etl-user
+Group=etl-group
+WorkingDirectory=/home/fits/codigo-fuente/etl_upsert
+ExecStart=/home/fits/codigo-fuente/etl_upsert/start-service.sh start
+ExecStop=/bin/kill -TERM $MAINPID
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=etl-upsert
+
+# Variables de entorno (ajustar según tu configuración)
+Environment="NODE_ENV=production"
+Environment="EXCEL_AUTO_INTERVAL_MS=5000"
+Environment="EXCEL_AUTO_PARALLEL=5"
+Environment="EXCEL_AUTO_MIN_MB=0"
+Environment="LOG_DIR=/home/fits/codigo-fuente/etl_upsert/logs"
+
+# Límites de recursos
+LimitNOFILE=65536
+MemoryMax=2G
+CPUQuota=200%
+
+# Seguridad
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

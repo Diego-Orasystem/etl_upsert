@@ -1,0 +1,96 @@
+═══════════════════════════════════════════════════════════════
+INSTRUCCIONES PARA INSTALAR EL SERVICIO WEBSOCKET CLIENTE
+═══════════════════════════════════════════════════════════════
+
+✅ DEPENDENCIAS YA INSTALADAS:
+   - websockets está instalado en el directorio del usuario
+   - El script cliente_websocket_etl.py está listo
+
+📋 PASOS PARA INSTALAR EL SERVICIO:
+
+1. Ejecutar el script de instalación con sudo:
+
+   sudo /home/fits/codigo/Desktop/etl_upsert/instalar_websocket_cliente.sh
+
+   El script te pedirá:
+   - La IP del servidor origen (o Enter para localhost)
+   - Instalará websockets si falta
+   - Creará el servicio systemd
+   - Lo habilitará e iniciará
+
+2. Verificar que el servicio está funcionando:
+
+   sudo systemctl status websocket-etl-client
+
+3. Ver los logs en tiempo real:
+
+   sudo journalctl -u websocket-etl-client -f
+
+═══════════════════════════════════════════════════════════════
+COMANDOS ÚTILES DESPUÉS DE LA INSTALACIÓN
+═══════════════════════════════════════════════════════════════
+
+Ver estado del servicio:
+  sudo systemctl status websocket-etl-client
+
+Ver logs (últimas 50 líneas):
+  sudo journalctl -u websocket-etl-client -n 50
+
+Ver logs en tiempo real:
+  sudo journalctl -u websocket-etl-client -f
+
+Reiniciar el servicio:
+  sudo systemctl restart websocket-etl-client
+
+Detener el servicio:
+  sudo systemctl stop websocket-etl-client
+
+Iniciar el servicio:
+  sudo systemctl start websocket-etl-client
+
+Deshabilitar el servicio (no iniciar al arrancar):
+  sudo systemctl disable websocket-etl-client
+
+═══════════════════════════════════════════════════════════════
+CONFIGURACIÓN MANUAL (si prefieres hacerlo paso a paso)
+═══════════════════════════════════════════════════════════════
+
+1. Editar el archivo de servicio:
+   sudo nano /etc/systemd/system/websocket-etl-client.service
+
+2. Cambiar la línea:
+   Environment="WS_SERVER_URL=ws://localhost:8765"
+   
+   Por la IP real del servidor origen, por ejemplo:
+   Environment="WS_SERVER_URL=ws://192.168.1.100:8765"
+
+3. Recargar systemd:
+   sudo systemctl daemon-reload
+
+4. Habilitar el servicio:
+   sudo systemctl enable websocket-etl-client
+
+5. Iniciar el servicio:
+   sudo systemctl start websocket-etl-client
+
+═══════════════════════════════════════════════════════════════
+VERIFICACIÓN
+═══════════════════════════════════════════════════════════════
+
+Después de instalar, deberías ver en los logs:
+
+✅ Conectado al servidor de monitoreo
+   Esperando cambios en archivos: .xlsx, .knfo, .meta
+
+Si ves errores de conexión, verifica:
+- Que el servidor WebSocket esté ejecutándose en el servidor origen
+- Que el puerto 8765 esté abierto
+- Que la IP/hostname sea correcta
+
+═══════════════════════════════════════════════════════════════
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+version: '3.9'
+
+services:
+  etl_upsert:
+    build:
+      context: ./etl_upsert
+    container_name: etl_upsert_container
+    restart: unless-stopped
+    env_file: ./etl_upsert/.env
+    working_dir: /usr/src/app
+    volumes:
+      - ./etl_upsert:/usr/src/app
+    command: node excelAutoStorage.js
+
+  ann_fcst:
+    build:
+      context: ./ann_fcst
+    container_name: ann_fcst_container
+    restart: unless-stopped
+    env_file: ./ann_fcst/.env
+    working_dir: /usr/src/app
+    volumes:
+      - ./ann_fcst:/usr/src/app
+    command: python3 app.py  # o el script principal

@@ -1,0 +1,35 @@
+[Unit]
+Description=ETL Upsert Service - Procesamiento automático de archivos Excel desde SFTP (DEV)
+After=network.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fits
+Group=fits
+WorkingDirectory=/home/fits/codigo/Desktop/etl_upsert
+ExecStart=/usr/bin/bash -c "cd /home/fits/codigo/Desktop/etl_upsert && node excelAutoStorage.js"
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=etl-upsert-dev
+
+# Variables de entorno para desarrollo
+Environment="NODE_ENV=production"
+Environment="DB_RAW_NAME=LEK-RAW-DEV"
+Environment="DB_HOST=10.4.0.190"
+Environment="DB_PORT=3306"
+Environment="DB_USER=fits"
+Environment="DB_PASS=fits.2024"
+
+LimitNOFILE=65536
+MemoryMax=2G
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
+

@@ -1,0 +1,22 @@
+[Unit]
+Description=Cliente WebSocket ETL Upsert - Ejecuta upsert cuando se detectan cambios en archivos .knfo/.meta
+After=network.target
+
+[Service]
+Type=simple
+User=fits
+WorkingDirectory=/home/fits/codigo/Desktop/etl_upsert
+Environment="WS_SERVER_URL=ws://10.4.0.2:8765"
+Environment="ETL_UPSERT_DIR=/home/fits/codigo/Desktop/etl_upsert"
+Environment="ETL_UPSERT_CMD=node excelAutoStorage.js"
+Environment="EXCEL_AUTO_MODE=oneshot"
+Environment="BATCH_DELAY=5"
+Environment="LOG_LEVEL=INFO"
+ExecStart=/usr/bin/python3 /home/fits/codigo/Desktop/etl_upsert/cliente_websocket_upsert.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

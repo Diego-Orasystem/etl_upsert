@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════════════
+ESTADO DE LA INSTALACIÓN DEL SERVICIO WEBSOCKET ETL
+═══════════════════════════════════════════════════════════════
+
+✅ PREPARACIÓN COMPLETADA:
+
+   ✓ websockets instalado y funcionando
+   ✓ Script cliente_websocket_etl.py listo y funcional
+   ✓ Script de instalación instalar_ahora.sh creado
+   ✓ Archivo de servicio preparado
+
+📋 PARA COMPLETAR LA INSTALACIÓN:
+
+   Ejecuta este comando (requiere sudo):
+
+   sudo /home/fits/codigo/Desktop/etl_upsert/instalar_ahora.sh
+
+   El script te pedirá:
+   - La IP del servidor origen (o Enter para localhost)
+   - Instalará el servicio automáticamente
+   - Lo habilitará e iniciará
+
+═══════════════════════════════════════════════════════════════
+VERIFICACIÓN POST-INSTALACIÓN
+═══════════════════════════════════════════════════════════════
+
+Después de ejecutar el script, verifica con:
+
+1. Ver estado del servicio:
+   sudo systemctl status websocket-etl-client
+
+2. Ver logs en tiempo real:
+   sudo journalctl -u websocket-etl-client -f
+
+3. Deberías ver algo como:
+   ✅ Conectado al servidor de monitoreo
+      Esperando cambios en archivos: .xlsx, .knfo, .meta
+
+═══════════════════════════════════════════════════════════════
+ARCHIVOS CREADOS
+═══════════════════════════════════════════════════════════════
+
+✓ cliente_websocket_etl.py          - Cliente principal
+✓ instalar_ahora.sh                  - Script de instalación
+✓ websocket-etl-client.service       - Archivo de servicio
+✓ INSTALACION_WEBSOCKET_CLIENTE.md  - Documentación completa
+
+═══════════════════════════════════════════════════════════════
+
+
+
+
+
+
